@@ -23,7 +23,7 @@ class _CountryAppState extends State<CountryApp> {
 
   @override
   Widget build(BuildContext context) {
-    // 🎨 Skema warna ungu lembut
+    // Skema warna ungu lembut
     const purplePrimary = Colors.deepPurple;
     const purpleAccent = Colors.deepPurpleAccent;
 

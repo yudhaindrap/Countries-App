@@ -39,7 +39,7 @@ class FavoritesPage extends StatelessWidget {
               itemBuilder: (context, i) {
                 final country = favorites[i];
 
-                // 🎨 Gradasi warna ungu konsisten dengan HomePage
+                // Gradasi warna ungu konsisten dengan HomePage
                 final gradientColors = isDark
                     ? [
                         Colors.deepPurple.shade800,
@@ -102,7 +102,7 @@ class FavoritesPage extends StatelessWidget {
                           fontStyle: FontStyle.italic,
                         ),
                       ),
-                      // ⭐ Tombol hapus dari favorit
+                      // Tombol hapus dari favorit
                       trailing: IconButton(
                         icon: const Icon(Icons.star_rounded,
                             color: Colors.amberAccent),

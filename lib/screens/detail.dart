@@ -10,7 +10,7 @@ class DetailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    // 🎨 Gradasi ungu lembut elegan
+    // Gradasi ungu lembut elegan
     final gradientColors = isDark
         ? [
             Colors.deepPurple.shade800,
@@ -35,7 +35,7 @@ class DetailPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // 🏳️ Bendera negara dengan bayangan halus
+            // Bendera negara dengan bayangan halus
             if (country.flagsPng != null)
               Container(
                 decoration: BoxDecoration(
@@ -104,7 +104,7 @@ class DetailPage extends StatelessWidget {
     );
   }
 
-  // 🔹 Widget informasi dengan label + nilai
+  // Widget informasi dengan label + nilai
   Widget _infoRow(String label, String value) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),

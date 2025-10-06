@@ -16,14 +16,15 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    const purplePrimary = Colors.deepPurple;
+    const purpleAccent = Colors.deepPurpleAccent;
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('Profile'),
         elevation: 2,
-        backgroundColor: colorScheme.primary,
-        foregroundColor: colorScheme.onPrimary,
+        backgroundColor: purplePrimary,
+        foregroundColor: Colors.white,
         actions: [
           IconButton(
             icon: const Icon(Icons.home),
@@ -35,22 +36,21 @@ class _ProfilePageState extends State<ProfilePage> {
       body: Stack(
         alignment: Alignment.center,
         children: [
-          // 🌄 Background dengan overlay warna dari tema
+          // Background gambar
           Positioned.fill(
             child: Container(
-              decoration: BoxDecoration(
-                image: const DecorationImage(
+              decoration: const BoxDecoration(
+                image: DecorationImage(
                   fit: BoxFit.cover,
                   image: NetworkImage(
                     'https://tpm.ft.undip.ac.id/wp-content/uploads/2025/05/Tekkom-Kover-Berita-Web-1080x675-1.jpg',
                   ),
                 ),
-                color: colorScheme.primary.withValues(alpha: 0.2),
               ),
             ),
           ),
 
-          // 👤 Konten profil di tengah
+          // 👤 Konten profil
           SingleChildScrollView(
             padding: const EdgeInsets.symmetric(vertical: 60, horizontal: 16),
             child: Column(
@@ -63,7 +63,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: colorScheme.primary,
+                      color: purplePrimary,
                       width: 3,
                     ),
                     image: const DecorationImage(
@@ -76,36 +76,39 @@ class _ProfilePageState extends State<ProfilePage> {
                 ),
                 const SizedBox(height: 20),
 
-                // 🟣 Judul aplikasi dengan background semi-transparan
+                // Judul aplikasi
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 10,
+                  ),
                   decoration: BoxDecoration(
-                    color: colorScheme.primary.withValues(alpha: 0.85),
+                    color: purplePrimary,
                     borderRadius: BorderRadius.circular(12),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.2),
-                        blurRadius: 6,
+                        color: purpleAccent.withValues(alpha:0.4),
+                        blurRadius: 8,
                         offset: const Offset(0, 3),
                       ),
                     ],
                   ),
-                  child: Text(
-                    'API COUNTRIES APP',
+                  child: const Text(
+                    'COUNTRIES APP',
                     style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.bold,
-                      color: colorScheme.onPrimary,
+                      color: Colors.white,
                       letterSpacing: 1.1,
                     ),
                   ),
                 ),
+
                 const SizedBox(height: 20),
 
                 // Info anggota tim
                 Card(
-                  color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.95),
+                  color: Colors.white.withValues(alpha:0.9),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
                   ),
@@ -118,18 +121,18 @@ class _ProfilePageState extends State<ProfilePage> {
                           children: [
                             Text(
                               member['Nama'] ?? 'No Name',
-                              style: TextStyle(
+                              style: const TextStyle(
                                 fontSize: 22,
                                 fontWeight: FontWeight.bold,
-                                color: colorScheme.primary,
+                                color: purplePrimary,
                               ),
                             ),
                             const SizedBox(height: 6),
                             Text(
                               member['NIM'] ?? 'No NIM',
-                              style: TextStyle(
+                              style: const TextStyle(
                                 fontSize: 18,
-                                color: colorScheme.secondary,
+                                color: purpleAccent,
                               ),
                             ),
                             const Divider(height: 24, thickness: 1),
@@ -148,8 +151,8 @@ class _ProfilePageState extends State<ProfilePage> {
                   icon: const Icon(Icons.home_rounded),
                   label: const Text('Kembali ke Home'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: colorScheme.primary,
-                    foregroundColor: colorScheme.onPrimary,
+                    backgroundColor: purplePrimary,
+                    foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(
                       horizontal: 24,
                       vertical: 12,
@@ -157,6 +160,8 @@ class _ProfilePageState extends State<ProfilePage> {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
+                    elevation: 3,
+                    shadowColor: purpleAccent.withValues(alpha:0.4),
                   ),
                 ),
               ],

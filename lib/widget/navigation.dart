@@ -14,7 +14,7 @@ class NavigationPage extends StatefulWidget {
 class _NavigationPageState extends State<NavigationPage> {
   int _currentIndex = 0;
 
-  // ⭐ daftar negara favorit
+  // daftar negara favorit
   final List<Country> _favorites = [];
 
   // fungsi untuk menambah / menghapus favorit
@@ -48,7 +48,7 @@ class _NavigationPageState extends State<NavigationPage> {
     ];
 
     return Scaffold(
-      // 🌈 Animasi transisi antar halaman
+      // Animasi transisi antar halaman
       body: AnimatedSwitcher(
         duration: const Duration(milliseconds: 300),
         switchInCurve: Curves.easeInOut,
@@ -56,7 +56,7 @@ class _NavigationPageState extends State<NavigationPage> {
         child: pages[_currentIndex],
       ),
 
-      // 🌊 NavigationBar modern (Material 3)
+      // NavigationBar modern (Material 3)
       bottomNavigationBar: NavigationBar(
         height: 65,
         elevation: 2,
